@@ -1,0 +1,77 @@
+/* Bandeau avec logos */
+.info{display:flex;align-items:center;gap:8px;background:#fff;padding:6px 10px;border-radius:4px}
+.info h2{margin:0;font-size:16px}
+.logo{height:42px;width:auto}
+/* Panneau d'analyse */
+.panneau{background:#fff;padding:8px 10px;border-radius:4px;box-shadow:0 1px 5px rgba(0,0,0,.4);width:260px;max-height:75vh;overflow:auto;font:13px sans-serif}
+.panneau summary{font-weight:bold;cursor:pointer}
+.panneau select{width:100%;margin:2px 0 8px}
+.panneau .classe{display:flex;align-items:center;gap:5px;margin:2px 0}
+.panneau .classe i{width:12px;height:12px;flex:none}
+.panneau .classe span{margin-left:auto;white-space:nowrap}
+.btn-extrait{margin-top:8px}
+/* Extrait de plan */
+#extrait{position:fixed;inset:0;z-index:5000;background:rgba(0,0,0,.7);overflow:auto;font-family:Arial,sans-serif}
+#extrait .actions{background:#fff;padding:8px;text-align:center}
+#extrait .champs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:6px;font-size:12px}
+#extrait .champs input{display:block;width:130px}
+#extrait .feuille{background:#fff;width:210mm;margin:10px auto}
+#extrait svg{display:block}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{margin:0;height:auto;overflow:visible}
+  body>*:not(#extrait){display:none!important}
+  #extrait{position:static;background:none;overflow:visible}
+  #extrait .actions{display:none}
+  #extrait .feuille{margin:0}
+  #extrait *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+body{margin:0;overflow:hidden}
+@media print{body{overflow:visible}}
+
+/* ---------- Habillage professionnel ---------- */
+:root{--vert:#0b5d4b;--or:#f2b705}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif}
+#bandeau{height:64px;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:0 16px;background:var(--vert);color:#fff;border-bottom:4px solid var(--or)}
+#bandeau h1{margin:0;font-size:18px}
+#bandeau p{margin:0;font-size:12px;opacity:.85}
+#bandeau .titre{margin-right:auto}
+#bandeau .kpis{display:flex;gap:22px}
+#bandeau .kpi{text-align:right}
+#bandeau .kpi b{display:block;font-size:18px}
+#bandeau .kpi span{font-size:11px;opacity:.85}
+#map{height:calc(100vh - 64px)!important}
+.panneau{width:290px;border-radius:10px;padding:12px 14px;max-height:calc(100vh - 170px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.panneau summary{color:var(--vert);font-size:15px;margin-bottom:8px}
+.panneau select{padding:6px;border:1px solid #ccd5d2;border-radius:6px;background:#fff}
+.panneau .boutons{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.panneau button,.btn-extrait,#extrait button{padding:7px 10px;border:1px solid var(--vert);border-radius:6px;background:#fff;color:var(--vert);cursor:pointer;font-weight:600}
+.panneau button.principal,.btn-extrait,#imprimer{background:var(--vert)!important;color:#fff!important}
+.leaflet-popup-content-wrapper{border-radius:10px}
+.leaflet-popup-content th{color:var(--vert);text-align:left;padding-right:10px;font-weight:600}
+.leaflet-popup-content td{border-bottom:1px solid #eee}
+.num{font:bold 10px Arial;text-align:center;color:#000;text-shadow:0 0 3px #fff,0 0 3px #fff;pointer-events:none}
+@media(max-width:700px){#bandeau .kpis,#bandeau .logo{display:none}.panneau{width:230px}}
+@media print{#bandeau{display:none!important}}
+
+/* ---------- Logos et fenêtre À propos ---------- */
+#bandeau{height:76px}
+#map{height:calc(100vh - 76px)!important}
+#bandeau .logo{height:62px;width:auto}
+#bandeau img[src*="procasef"]{height:48px;background:#fff;padding:5px 10px;border-radius:8px}
+#apropos{width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font:italic bold 16px Georgia;cursor:pointer}
+#fiche{border:0;border-radius:12px;max-width:440px;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#fiche::backdrop{background:rgba(0,0,0,.5)}
+#fiche .marques{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#fiche .marques img{height:70px}
+#fiche .marques img[src*="procasef"]{height:52px}
+#fiche h2{color:var(--vert);font-size:18px}
+#fiche dt{font-weight:600;color:var(--vert)}
+#fiche dd{margin:0 0 6px}
+#fiche p{font-size:12px;font-style:italic}
+#fiche button{padding:7px 16px;border:0;border-radius:6px;background:var(--vert);color:#fff;cursor:pointer}
+@media(max-width:900px){#bandeau .kpis{display:none}#bandeau h1{font-size:14px}}
+@media(max-width:700px){#bandeau img[src*="procasef"]{display:none}#bandeau img[src*="commune"]{display:block;height:48px}}
+@media print{#fiche{display:none!important}}
+.panneau input[type=search]{width:100%;box-sizing:border-box;padding:6px;margin:2px 0 8px;border:1px solid #ccd5d2;border-radius:6px}
+#message{color:#b00020;font-size:12px;margin-bottom:6px}
